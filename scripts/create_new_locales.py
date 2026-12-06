@@ -2111,11 +2111,17 @@ def main():
         root = os.path.join(BASE, folder)
         print(f"\n--- Generating locale: {locale} -> {folder}/ ---")
 
-        write(os.path.join(root, "index.html"), make_index(locale, t))
+        # These legacy templates predate the current product cards and store
+        # availability. Preserve maintained home and project pages on reruns.
+        for filename, render in (("index.html", make_index), ("projects.html", make_projects)):
+            path = os.path.join(root, filename)
+            if not os.path.exists(path):
+                write(path, render(locale, t))
+            else:
+                print(f"  Preserved existing page: {folder}/{filename}")
         write(os.path.join(root, "about.html"), make_about(locale, t))
         write(os.path.join(root, "principles.html"), make_principles(locale, t))
         write(os.path.join(root, "contact.html"), make_contact(locale, t))
-        write(os.path.join(root, "projects.html"), make_projects(locale, t))
         write(os.path.join(root, "legal", "imprint.html"), make_imprint(locale, t))
         write(os.path.join(root, "legal", "privacy.html"), make_privacy_site(locale, t))
         write(os.path.join(root, "projects", "loern.html"), make_loern(locale, t))
