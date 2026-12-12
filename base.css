@@ -367,6 +367,23 @@ section:last-child { margin-bottom: 0; }
   color: var(--text-muted);
 }
 .footer-links a { color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; }
+.footer-links { align-items: center; }
+.footer-links .footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  color: var(--text-main);
+}
+.footer-links .footer-social-link:hover,
+.footer-links .footer-social-link:focus-visible { background: var(--border-subtle); }
+.footer-links .footer-social-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 
 /* lœrn product page: product-specific color, shared geometry */
 .loern-page {
