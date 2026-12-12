@@ -207,3 +207,20 @@
   if (reducedMotion.addEventListener) reducedMotion.addEventListener("change", disableMotion);
   else if (reducedMotion.addListener) reducedMotion.addListener(disableMotion);
 })();
+
+// Share one footer link across the localized studio pages.
+(function () {
+  "use strict";
+  var profileUrl = "https://www.instagram.com/jetztunddahanna/";
+  document.querySelectorAll(".site-footer .footer-links").forEach(function (footer) {
+    if (footer.querySelector('a[href="' + profileUrl + '"]')) return;
+
+    var link = document.createElement("a");
+    link.className = "footer-social-link";
+    link.href = profileUrl;
+    link.setAttribute("aria-label", "Instagram: @jetztunddahanna");
+    link.title = "Instagram: @jetztunddahanna";
+    link.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+    footer.appendChild(link);
+  });
+})();
