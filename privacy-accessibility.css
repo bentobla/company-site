@@ -1,0 +1,18 @@
+/* Shared layout and keyboard access for standalone tøwer privacy pages. */
+main :is(h1, h2, h3, a) { overflow-wrap: anywhere; }
+.privacy-skip-link {
+  position: absolute;
+  z-index: 20;
+  top: .5rem;
+  inset-inline-start: .5rem;
+  padding: .55rem .85rem;
+  border-radius: .4rem;
+  color: #fff;
+  background: #243632;
+  transform: translateY(calc(-100% - 1rem));
+}
+.privacy-skip-link:focus {
+  transform: none;
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}

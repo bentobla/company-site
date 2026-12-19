@@ -80,12 +80,15 @@
         "@type": "SoftwareApplication",
         "name": "tøwer",
         "applicationCategory": "GameApplication",
-        "operatingSystem": "Android",
+        "operatingSystem": "Android, iOS",
         "isAccessibleForFree": true,
         "url": url,
         "description": description,
         "image": "https://jetztunddahanna.com/pictures/tower-icon.png",
-        "sameAs": ["https://play.google.com/store/apps/details?id=com.jetztunddahanna.tower"],
+        "sameAs": [
+          "https://play.google.com/store/apps/details?id=com.jetztunddahanna.tower",
+          "https://apps.apple.com/app/id6838224584"
+        ],
         "author": organization
       };
     }
