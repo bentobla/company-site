@@ -634,3 +634,6 @@ section:last-child { margin-bottom: 0; }
   .loern-btn:hover,
   .sudoku-board { transform: none; }
 }
+
+/* Allow long translated legal terms to wrap on narrow screens. */
+.legal-content :is(h1, h2, h3, a) { overflow-wrap: anywhere; }
